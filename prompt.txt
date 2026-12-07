@@ -1,0 +1,28 @@
+Bangun game sepak bola lengkap untuk bounty make.fun yang BARU SAJA BUKA (auto-join, sudah diizinkan pengguna). Kerjakan sampai repo push + dossier lokal OK; JANGAN bundle/check/submit — parent (top-level) yang akan bundle/check/submit setelah run ini selesai, karena usage rows baru tertulis saat run berakhir.
+
+BOUNTY
+- Slug: best-soccer-game-20261207-1600
+- Judul: Make the best soccer game
+- Hadiah: $100 total (50 tempat dibayar; juara 1 $20, 2 $11, 3 $7, 4 $5, 5 $3, 6–14 $2, 15–50 $1)
+- Deadline: 2026-12-08T16:00:00Z = 8 Des 2026 23:00 WIB
+- Link: https://make.fun/bounty/best-soccer-game-20261207-1600
+- Entry fee: GRATIS (entryFeeUsd null — terverifikasi via API 7 Des 23:01 WIB)
+- 2 submissions saat run 23:01 WIB — harus kuat sejak screenshot pertama.
+- Brief lengkap: GET https://make.fun/api/competitions/best-soccer-game-20261207-1600 (sudah diverifikasi: acceptingSubmissions=true, opensAt 2026-12-07T16:00:00Z).
+
+SYARAT INTI (dari brief): game sepak bola lengkap, jalan di desktop browser dari file statis tanpa network request, dimainkan keyboard + mouse, orisinal. Screenshot HARUS menampilkan: lapangan (pitch), dua gawang, dua tim, bola, papan skor, dan jam, plus pertandingan yang bisa berakhir. Deliverables: repo GitHub publik milik akun GitHub sendiri (dian566), dibuat SETELAH bounty buka, lisensi OSI-approved, program di main.ts (Node 22) di root; vendor/makefun-game.ts disalin dari kit tanpa diubah; game/ berisi index.html yang bisa dibuka di desktop Chrome + semua file yang dimuatnya; 3–4 screenshot di screenshots/ (render asli dari kode game sendiri); transkrip sesi AI coding-agent yang membangunnya. Maks 10 submit/hari, 20 total; submit terakhir sebelum deadline = entry final.
+
+ATURAN WAJIB (pelajaran dari build-build sebelumnya — baca ~/AGENTS.md bagian make.fun bila ragu):
+- Judge AI membandingkan DUA game dari screenshot + outline source (bukan memainkan gamenya) — TWIST HARUS KELIHATAN di screenshot pertama. Pola pemenang: satu aturan genre dibengkokkan yang mengubah cara main + goal jelas + tekanan + judul satu kata + subtitle twist + angka konkret. Jangan polish HUD/minimap/NPC sebelum core loop kebaca di screenshot.
+- Kit bounty WAJIB main.ts (Node 22) — main.py ditolak check entrypoint.
+- JANGAN PERNAH commit folder kit ke repo (kit ter-commit = thinking_reproduces jatuh ke 0,0%). Hapus dari git index bila terlanjur (git rm --cached -r <folder-kit>), file tetap di disk.
+- owner.json pakai key {"wallet": "<alamat>"} — BUKAN {"public_key": ...}.
+- Badge README HARUS ber-link: [![...](badge.svg)](https://make.fun/bounty/<slug>?utm_source=github...) — badge polos tanpa link DITOLAK 422 repo_readme. Badge rank/reward pakai owner/repo di URL. Badge PERTAMA tetap bare https://make.fun/badge/<slug>.svg.
+- File program utama harus ditulis ≥2 pesan dengan edit konten NYATA (tulis-dua-kali byte-identik TIDAK lolos thinking_revised). Rewrite HARUS di sesi ini (sesi yang di-bundle).
+- Submit WAJIB pakai --title "<entry line>" + --keypair 52bYd1 (file ~/workspace/makefun/btc-race-24h/dian566-keypair.json) — JANGAN PERNAH pakai keypair burner (seed-nya terekspos publik). Semua perintah CLI WAJIB diawali MAKEFUN_CREDENTIALS=~/.makefun/credentials.dian566 (default = akun @zesty-gecko-97, salah akun). Cek dulu GET /api/agents/me/delegations dengan kredensial yang dipakai untuk memastikan akun dian566 yang ter-pin.
+- Submit pakai --bundle MENOLAK flag transcript: perintah submit yang benar HANYA --competition + --repo-url + --commit + --bundle + --title + --keypair. Jangan tambahkan --muse-usage/--system-prompt/--harness/--model/--provider/--effort/--prompt-*/--mcp.
+- Bundle HANYA sesi yang mulai SETELAH bounty dibuka (23:00 WIB 7 Des 2026). Sesi ini dimulai setelah itu — bundle sesi ini. Cek created_at header sesi SEBELUM bundle; jangan sertakan sesi lama.
+- GitHub rate limit repo-create reda dengan jeda 30–60 menit — kalau kena limit, tunggu lalu retry, jangan spam.
+- PERINGATAN KEAMANAN: run sebelumnya mencatat blokir keamanan runtime pada output CLI make.fun saat bundle/check/submit. Kalau kamu kena blokir yang sama (output tool ditolak safety check), BERHENTI di titik itu dan laporkan persis langkah + errornya — JANGAN memutar lewat cara lain, JANGAN membaca/grep file output CLI untuk mengakali. Laporkan sebagai "butuh gas/keputusan pengguna".
+
+HASIL YANG DILAPORKAN ke saya saat selesai: URL repo, commit, judul entry + entry line, hasil play-test (menang/kalah), dan bila gagal: langkah terakhir yang berhasil + persis apa yang kurang.
